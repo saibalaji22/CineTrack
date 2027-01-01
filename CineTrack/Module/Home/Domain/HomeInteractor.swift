@@ -15,7 +15,7 @@ protocol TrendingTVInteractorProtocol{
 }
 
 
-class TrendingMovieInteractor: TrendingTVInteractorProtocol{
+class TrendingMovieInteractor: TrendingMovieInteractorProtocol{
     private let repo: HomeRepositoryProtocol
     init(repo: HomeRepositoryProtocol) {
         self.repo = repo

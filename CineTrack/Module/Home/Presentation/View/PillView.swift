@@ -23,7 +23,7 @@ struct PillView: View {
                 .bold()
                 .font(textFont)
                 .foregroundStyle(textColor)
-        }.frame(minWidth: 60).padding(6).background(backgroundColor).clipShape(Capsule()).overlay {
+        }.frame(minWidth: 60).padding(2).background(backgroundColor).clipShape(Capsule()).overlay {
             Capsule().stroke(borderColor ?? Color.clear,lineWidth: 1.0)
         }
     }

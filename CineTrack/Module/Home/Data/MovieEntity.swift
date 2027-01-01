@@ -8,11 +8,13 @@
 import Foundation
 
 struct MovieEntity{
+    let id = UUID()
     let title: String
     let originalTitle: String
     let releaseYear: String
     let rating: Double
     let movieDescription: String
+    let posterImagePath: String
 }
 
 

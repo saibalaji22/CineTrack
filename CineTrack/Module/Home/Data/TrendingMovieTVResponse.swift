@@ -23,18 +23,25 @@ struct TrendingMoviesResponse: Decodable {
 
 struct MovieDTO: Decodable {
     let id: Int?
+    // Movie fields
     let title: String?
     let originalTitle: String?
+    let releaseDate: String?
+    let video: Bool?
+    // TV fields
+    let name: String?
+    let originalName: String?
+    let firstAirDate: String?
+    let originCountry: [String]?
+    // Shared fields
     let overview: String?
     let posterPath: String?
     let backdropPath: String?
-    let releaseDate: String?
     let genreIds: [Int]?
     let popularity: Double?
     let voteAverage: Double?
     let voteCount: Int?
     let adult: Bool?
-    let video: Bool?
     let originalLanguage: String?
     let mediaType: String?
 
@@ -42,17 +49,26 @@ struct MovieDTO: Decodable {
         case id
         case title
         case originalTitle = "original_title"
+        case releaseDate = "release_date"
+        case video
+        case name
+        case originalName = "original_name"
+        case firstAirDate = "first_air_date"
+        case originCountry = "origin_country"
         case overview
         case posterPath = "poster_path"
         case backdropPath = "backdrop_path"
-        case releaseDate = "release_date"
         case genreIds = "genre_ids"
         case popularity
         case voteAverage = "vote_average"
         case voteCount = "vote_count"
         case adult
-        case video
         case originalLanguage = "original_language"
         case mediaType = "media_type"
     }
+
+    // Unified accessors — UI uses these, never title/name directly
+    var displayTitle: String { title ?? name ?? "Unknown" }
+    var displayDate: String { releaseDate ?? firstAirDate ?? "" }
+    var displayYear: String { String(displayDate.prefix(4)) }
 }

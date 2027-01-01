@@ -13,12 +13,13 @@ enum SegmentValues: String,CaseIterable{
 }
 struct HomeView: View {
     @Environment(\.horizontalSizeClass) private var sizeClass
-
+    
     private var columns: [GridItem] {
         let count = sizeClass == .regular ? 5 : 3
         return Array(repeating: GridItem(.flexible(), spacing: Theme.gridGap), count: count)
     }
     @State private var selectedSegment = SegmentValues.movies
+    @StateObject private var vm = HomeViewModel(movieInteractor: TrendingMovieInteractor(repo: HomeRepository(service: NetworkService())), tvInteractor: TredningTVInteractor(reop: HomeRepository(service: NetworkService())))
     var body: some View {
         ZStack{
             Theme.ink.ignoresSafeArea()
@@ -36,9 +37,15 @@ struct HomeView: View {
                         }.padding()
                         Spacer()
                     }
-                    CustomSegmentView(segmentCases: SegmentValues.allCases,selectedValue: $selectedSegment)
+                    CustomSegmentView(segmentCases: SegmentValues.allCases,selectedValue: $selectedSegment) { value in
+                        Task{
+                            await getData(value: value)
+                        }
+                    }
                     Group{
-                        SpotlightCard()
+                        if let movieData = vm.movies.randomElement(){
+                            SpotlightCard(movieEntity: movieData)
+                        }
                     }
                     Group{
                         VStack{
@@ -50,8 +57,8 @@ struct HomeView: View {
                                 Spacer()
                             }
                             LazyVGrid(columns: columns) {
-                                ForEach(1...6,id:\.self){ i in
-                                    PosterCard(text: "The lanterns")
+                                ForEach(vm.movies,id:\.id){ i in
+                                    PosterCard(movieEntity: i)
                                 }
                             }
                         }
@@ -61,8 +68,20 @@ struct HomeView: View {
                 }.padding(6)
 
             }
+        }.task {
+            await vm.getTrendingMovies()
         }
         
+    }
+    
+    
+    func getData(value: String)async {
+        if(value == SegmentValues.movies.rawValue){
+            await vm.getTrendingMovies()
+        }
+        else{
+            await vm.getTrendingTVShows()
+        }
     }
 }
 
