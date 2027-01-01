@@ -11,7 +11,7 @@ import SwiftUI
 struct CineTrackApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            RootView()
         }
     }
 }
